@@ -240,7 +240,7 @@ export default function SavingsPage() {
           <DialogHeader>
             <DialogTitle>Delete Goal</DialogTitle>
             <DialogDescription>
-              Are you sure? Any saved funds will be returned to your available balance.
+              Are you sure you want to delete this savings goal? This cannot be undone.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>

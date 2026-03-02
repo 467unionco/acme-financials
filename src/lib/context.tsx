@@ -21,7 +21,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const currentPeriod = state.payPeriods[0];
   const totalTransferred = state.transactions
-    .filter((t) => t.status !== "failed")
+    .filter((t) => t.status !== "failed" && t.date >= currentPeriod.startDate)
     .reduce((sum, t) => sum + t.amount, 0);
   const availableBalance = Math.max(0, currentPeriod.grossEarned - totalTransferred);
 

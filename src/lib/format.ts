@@ -20,10 +20,6 @@ export function formatDateShort(dateStr: string): string {
   });
 }
 
-export function formatPercent(value: number): string {
-  return `${Math.round(value * 100)}%`;
-}
-
 export function daysUntil(dateStr: string): number {
   const target = new Date(dateStr);
   const now = new Date();

@@ -1,7 +1,7 @@
 "use client";
 
 import { useApp } from "@/lib/context";
-import { formatCurrency, formatDate, formatDateShort } from "@/lib/format";
+import { formatCurrency, formatDate, formatDateShort, daysElapsed, daysBetween, daysUntil } from "@/lib/format";
 import { FINANCIAL_TIPS } from "@/lib/constants";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -16,29 +16,14 @@ import {
   Lightbulb,
 } from "lucide-react";
 import Link from "next/link";
-import { useMemo } from "react";
 
 export default function DashboardPage() {
   const { availableBalance, payPeriods, transactions, savingsGoals } = useApp();
   const period = payPeriods[0];
 
-  const daysPassed = useMemo(() => {
-    const start = new Date(period.startDate);
-    const now = new Date();
-    return Math.max(0, Math.ceil((now.getTime() - start.getTime()) / 86400000));
-  }, [period.startDate]);
-
-  const totalDays = useMemo(() => {
-    const start = new Date(period.startDate);
-    const end = new Date(period.endDate);
-    return Math.ceil((end.getTime() - start.getTime()) / 86400000);
-  }, [period.startDate, period.endDate]);
-
-  const daysToPayday = useMemo(() => {
-    const pay = new Date(period.payDate);
-    const now = new Date();
-    return Math.max(0, Math.ceil((pay.getTime() - now.getTime()) / 86400000));
-  }, [period.payDate]);
+  const daysPassed = daysElapsed(period.startDate);
+  const totalDays = daysBetween(period.startDate, period.endDate);
+  const daysToPayday = daysUntil(period.payDate);
 
   const tip = FINANCIAL_TIPS[Math.floor(Date.now() / 86400000) % FINANCIAL_TIPS.length];
   const recentTx = transactions.slice(0, 5);
