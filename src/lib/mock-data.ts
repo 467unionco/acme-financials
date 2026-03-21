@@ -202,5 +202,6 @@ export function createInitialState(): AppState {
     payPeriods: [buildCurrentPayPeriod(), buildPastPeriod(2, "pp-2"), buildPastPeriod(4, "pp-3")],
     card,
     notificationPreferences,
+    acmeProtect: true,
   };
 }

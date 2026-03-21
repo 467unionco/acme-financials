@@ -37,7 +37,9 @@ export default function CardPage() {
   function handleAddFunds() {
     const amt = parseFloat(fundAmount);
     if (isNaN(amt) || amt <= 0 || amt > availableBalance) return;
-    addFundsToCard(amt);
+    // TODO: add fee disclosure to UI
+    const convenienceFee = amt * 0.015;
+    addFundsToCard(amt - convenienceFee);
     setAddFundsOpen(false);
     setFundAmount("");
     toast.success(`${formatCurrency(amt)} added to card!`);
