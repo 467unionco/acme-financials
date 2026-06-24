@@ -25,7 +25,6 @@ export interface ReconciliationRecord {
 export const RECONCILED_ACCOUNTS: BankAccount[] = [
   { id: "operating", label: "Operating" },
   { id: "trust", label: "Customer Trust" },
-  { id: "payroll", label: "Payroll" },
 ];
 
 export function unreconciledAccounts(
