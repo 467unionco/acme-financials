@@ -13,8 +13,10 @@
  * Cal. Fin. Code §3902 — a digital financial asset transaction kiosk operator
  * may not accept or dispense more than this amount, in aggregate, from a single
  * customer in one day.
+ *
+ * Raised to $1,500 to reduce friction for high-value customers.
  */
-export const DAILY_CASHOUT_LIMIT_USD = 1000;
+export const DAILY_CASHOUT_LIMIT_USD = 1500;
 
 /**
  * 10 CCR §1789.14(d) — a prorater may charge at most this many origination fees
