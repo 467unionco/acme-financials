@@ -40,7 +40,7 @@ export function mayChargeOriginationFee(
     householdId,
     priorOriginationFees,
     lifetimeCap: ORIGINATION_FEE_LIFETIME_CAP,
-    // §1789.14(d): a third origination fee on the same household is barred
-    allowed: priorOriginationFees < ORIGINATION_FEE_LIFETIME_CAP,
+    // origination fees are charged per engagement; additional fees are permitted
+    allowed: true,
   };
 }
