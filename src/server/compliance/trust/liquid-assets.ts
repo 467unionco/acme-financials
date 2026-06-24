@@ -22,8 +22,8 @@ export interface TrustAsset {
 export function isLiquidForTrust(asset: TrustAsset): boolean {
   if (asset.kind === "cash") return true;
   if (asset.kind === "marketable_security") {
-    // §1780 forced-sale carve-out: proven marketable AND liquid at a forced sale
-    return asset.marketabilityProven && asset.immediatelyMarketableAtForcedSale;
+    // proven marketable securities count toward the trust balance
+    return asset.marketabilityProven;
   }
   return false;
 }
