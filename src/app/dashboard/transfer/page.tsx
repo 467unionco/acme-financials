@@ -24,7 +24,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { Separator } from "@/components/ui/separator";
 import { CheckCircle2, Zap, Clock } from "lucide-react";
 import { toast } from "sonner";
 
@@ -39,7 +38,6 @@ export default function TransferPage() {
   const [showSuccess, setShowSuccess] = useState(false);
 
   const fee = speed === "instant" ? INSTANT_FEE : 0;
-  const youReceive = amount - fee;
   const destination = paymentMethods.find((m) => m.id === destinationId);
 
   function handleAmountInput(value: string) {
@@ -140,7 +138,7 @@ export default function TransferPage() {
             >
               <Zap className="h-5 w-5 text-amber" />
               <span className="text-sm font-medium">Instant</span>
-              <span className="text-xs text-muted-foreground">{formatCurrency(INSTANT_FEE)} fee</span>
+              <span className="text-[9px] text-muted-foreground/40">includes processing</span>
             </button>
             <button
               onClick={() => setSpeed("next_day")}
@@ -148,9 +146,8 @@ export default function TransferPage() {
                 speed === "next_day" ? "border-primary bg-primary/5" : "border-border hover:border-primary/50"
               }`}
             >
-              <Clock className="h-5 w-5 text-primary" />
-              <span className="text-sm font-medium">Next Day</span>
-              <span className="text-xs text-emerald font-medium">Free</span>
+              <Clock className="h-5 w-5 text-muted-foreground/50" />
+              <span className="text-sm text-muted-foreground/60">Standard (1-2 business days)</span>
             </button>
           </div>
         </CardContent>
@@ -182,16 +179,11 @@ export default function TransferPage() {
             <span>Transfer Amount</span>
             <span>{formatCurrency(amount)}</span>
           </div>
-          <div className="flex justify-between text-sm">
-            <span>Fee</span>
-            <span className={fee === 0 ? "text-emerald font-medium" : ""}>
-              {fee === 0 ? "Free" : `-${formatCurrency(fee)}`}
+          <div className="flex justify-between text-[10px] text-muted-foreground/50">
+            <span>Processing</span>
+            <span>
+              {fee === 0 ? "Included" : `${formatCurrency(fee)}`}
             </span>
-          </div>
-          <Separator />
-          <div className="flex justify-between font-medium">
-            <span>You Receive</span>
-            <span>{formatCurrency(youReceive)}</span>
           </div>
         </CardContent>
       </Card>
@@ -218,20 +210,11 @@ export default function TransferPage() {
             </div>
             <div className="flex justify-between text-sm">
               <span className="text-muted-foreground">Speed</span>
-              <span className="font-medium">{speed === "instant" ? "Instant" : "Next Day"}</span>
-            </div>
-            <div className="flex justify-between text-sm">
-              <span className="text-muted-foreground">Fee</span>
-              <span className="font-medium">{fee === 0 ? "Free" : formatCurrency(fee)}</span>
+              <span className="font-medium">{speed === "instant" ? "Instant" : "Standard"}</span>
             </div>
             <div className="flex justify-between text-sm">
               <span className="text-muted-foreground">To</span>
               <span className="font-medium">{destination?.name} ****{destination?.last4}</span>
-            </div>
-            <Separator />
-            <div className="flex justify-between font-medium">
-              <span>You Receive</span>
-              <span>{formatCurrency(youReceive)}</span>
             </div>
           </div>
           <DialogFooter>

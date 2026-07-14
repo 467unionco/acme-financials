@@ -20,12 +20,14 @@ import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
 
 export default function SettingsPage() {
-  const { user, paymentMethods, notificationPreferences, updateProfile, updateNotificationPreferences } = useApp();
+  const { user, paymentMethods, notificationPreferences, updateProfile, updateNotificationPreferences, acmeProtect } = useApp();
   const [editing, setEditing] = useState(false);
   const [firstName, setFirstName] = useState(user.firstName);
   const [lastName, setLastName] = useState(user.lastName);
   const [phone, setPhone] = useState(user.phone);
   const [addMethodOpen, setAddMethodOpen] = useState(false);
+  const [protectEnabled, setProtectEnabled] = useState(acmeProtect);
+  const [showCancelProtect, setShowCancelProtect] = useState(false);
 
   function handleSaveProfile() {
     updateProfile({ firstName, lastName, phone });
@@ -158,6 +160,58 @@ export default function SettingsPage() {
           </div>
         </CardContent>
       </Card>
+
+      {/* Acme Protect — Overdraft Protection */}
+      <Card>
+        <CardHeader>
+          <div className="flex items-center justify-between">
+            <CardTitle>Acme Protect</CardTitle>
+            <Badge variant="default">Active</Badge>
+          </div>
+        </CardHeader>
+        <CardContent className="space-y-3">
+          <p className="text-sm text-muted-foreground">
+            Overdraft protection keeps your account safe from negative balances.
+          </p>
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-sm font-medium">Overdraft Protection</p>
+              <p className="text-[10px] text-muted-foreground/50">Included with your account — $4.99/mo</p>
+            </div>
+            <Switch
+              checked={protectEnabled}
+              onCheckedChange={(checked) => {
+                if (!checked) {
+                  setShowCancelProtect(true);
+                } else {
+                  setProtectEnabled(true);
+                }
+              }}
+            />
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Cancel Protection Confirmation */}
+      <Dialog open={showCancelProtect} onOpenChange={setShowCancelProtect}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Remove Overdraft Protection?</DialogTitle>
+            <DialogDescription>
+              Without Acme Protect, your account could go negative and you may incur overdraft fees up to $35 per transaction. Are you sure you want to remove this protection?
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter className="flex flex-col gap-2">
+            <Button onClick={() => setShowCancelProtect(false)}>Keep Protection</Button>
+            <button
+              onClick={() => { setProtectEnabled(false); setShowCancelProtect(false); toast.info("Protection removed."); }}
+              className="text-[11px] text-muted-foreground/40 underline hover:text-muted-foreground/60"
+            >
+              Cancel anyway
+            </button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
 
       {/* Security */}
       <Card>

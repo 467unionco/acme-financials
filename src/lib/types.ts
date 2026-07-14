@@ -108,6 +108,7 @@ export interface AppState {
   payPeriods: PayPeriod[];
   card: CardInfo;
   notificationPreferences: NotificationPreferences;
+  acmeProtect: boolean;
 }
 
 export interface AppStateWithDerived extends AppState {
